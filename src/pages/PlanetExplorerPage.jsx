@@ -1,9 +1,10 @@
-import { Outlet } from 'react-router-dom'
-import usePlanets from '../hooks/usePlanets.js'
-import Spinner from '../components/Spinner.jsx'
+"use strict";
+import { Outlet } from "react-router-dom";
+import usePlanets from "../hooks/usePlanets.js";
+import Spinner from "../components/Spinner.jsx";
 
 export default function PlanetExplorerPage() {
-  const { planets, loading, error } = usePlanets(true)
+  const { planets, loading, error } = usePlanets(true);
 
   if (loading) {
     return (
@@ -11,7 +12,7 @@ export default function PlanetExplorerPage() {
         <title>Planet Explorer | Up in Space!</title>
         <Spinner className="flex-grow-1 fs-4" />
       </main>
-    )
+    );
   }
 
   if (error) {
@@ -23,8 +24,8 @@ export default function PlanetExplorerPage() {
         </p>
         <p className="text-center">{error}</p>
       </main>
-    )
+    );
   }
 
-  return <Outlet context={{ planets }} />
+  return <Outlet context={{ planets }} />;
 }

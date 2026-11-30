@@ -1,3 +1,4 @@
+"use strict";
 export default function AccountActions({ onChangePassword, onSignOut }) {
   return (
     <>
@@ -12,5 +13,5 @@ export default function AccountActions({ onChangePassword, onSignOut }) {
         </button>
       </li>
     </>
-  )
+  );
 }

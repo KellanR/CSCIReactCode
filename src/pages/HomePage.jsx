@@ -1,4 +1,5 @@
-import LoginPanel from '../components/LoginPanel.jsx'
+"use strict";
+import LoginPanel from "../components/LoginPanel.jsx";
 
 export default function HomePage() {
   return (
@@ -7,5 +8,5 @@ export default function HomePage() {
       <h1 className="text-center mb-4">Welcome to the Space Explorer!</h1>
       <LoginPanel />
     </main>
-  )
+  );
 }

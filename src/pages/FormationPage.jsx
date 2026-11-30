@@ -1,4 +1,5 @@
-import { assetUrl } from '../assetUrl.js'
+"use strict";
+import { assetUrl } from "../assetUrl.js";
 
 export default function FormationPage() {
   return (
@@ -7,7 +8,7 @@ export default function FormationPage() {
       <h1 className="text-center">The Formation of Our Solar System!</h1>
       <figure className="detail-figure">
         <img
-          src={assetUrl('content/img/planets/solarsystem.jpg')}
+          src={assetUrl("content/img/planets/solarsystem.jpg")}
           alt="A picture of our solar system"
           className="detail-img img-fluid mb-3 mx-auto d-block"
         />
@@ -22,5 +23,5 @@ export default function FormationPage() {
         and gases survived, allowing the outer planets to grow into massive gas and ice giants.
       </p>
     </main>
-  )
+  );
 }

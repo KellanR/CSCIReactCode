@@ -1,4 +1,5 @@
-import { NavLink } from 'react-router-dom'
+"use strict";
+import { NavLink } from "react-router-dom";
 
 export default function FooterLinks({ links }) {
   return (
@@ -9,5 +10,5 @@ export default function FooterLinks({ links }) {
         </NavLink>
       ))}
     </nav>
-  )
+  );
 }

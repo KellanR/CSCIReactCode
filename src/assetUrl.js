@@ -1,3 +1,4 @@
+"use strict";
 export function assetUrl(path) {
-  return `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`
+  return `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
 }

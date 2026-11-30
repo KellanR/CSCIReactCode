@@ -1,43 +1,44 @@
-import { useState } from 'react'
-import { addDoc, collection, serverTimestamp } from 'firebase/firestore'
-import { db } from '../firebase.js'
-import useAuth from '../hooks/useAuth.js'
-import Spinner from './Spinner.jsx'
-import ErrorMessage from './ErrorMessage.jsx'
+"use strict";
+import { useState } from "react";
+import { addDoc, collection, serverTimestamp } from "firebase/firestore";
+import { db } from "../firebase.js";
+import useAuth from "../hooks/useAuth.js";
+import Spinner from "./Spinner.jsx";
+import ErrorMessage from "./ErrorMessage.jsx";
 
-const EMPTY_FORM = { name: '', email: '', message: '' }
+const EMPTY_FORM = { name: "", email: "", message: "" };
 
 export default function ContactForm() {
-  const { user } = useAuth()
-  const [form, setForm] = useState(EMPTY_FORM)
-  const [sending, setSending] = useState(false)
-  const [success, setSuccess] = useState('')
-  const [error, setError] = useState('')
+  const { user } = useAuth();
+  const [form, setForm] = useState(EMPTY_FORM);
+  const [sending, setSending] = useState(false);
+  const [success, setSuccess] = useState("");
+  const [error, setError] = useState("");
 
   function handleChange(event) {
-    const { name, value } = event.target
-    setForm((current) => ({ ...current, [name]: value }))
+    const { name, value } = event.target;
+    setForm((current) => ({ ...current, [name]: value }));
   }
 
   async function handleSubmit(event) {
-    event.preventDefault()
-    setSuccess('')
-    setError('')
-    setSending(true)
+    event.preventDefault();
+    setSuccess("");
+    setError("");
+    setSending(true);
     try {
-      await addDoc(collection(db, 'contactRequest'), {
+      await addDoc(collection(db, "contactRequest"), {
         name: form.name.trim(),
         email: form.email.trim(),
         message: form.message.trim(),
         uid: user.uid,
         submittedAt: serverTimestamp(),
-      })
-      setSuccess('Thanks! Your message was received and saved.')
-      setForm(EMPTY_FORM)
+      });
+      setSuccess("Thanks! Your message was received and saved.");
+      setForm(EMPTY_FORM);
     } catch (err) {
-      setError(`Sorry, we couldn't send your message: ${err.message}`)
+      setError(`Sorry, we couldn't send your message: ${err.message}`);
     } finally {
-      setSending(false)
+      setSending(false);
     }
   }
 
@@ -76,7 +77,7 @@ export default function ContactForm() {
         required
       ></textarea>
       <button type="submit" className="btn btn-primary mt-3 mb-3" disabled={sending}>
-        {sending ? 'Sending...' : 'Submit'}
+        {sending ? "Sending..." : "Submit"}
       </button>
       {sending && <Spinner label="Sending your message..." />}
       {success && (
@@ -86,5 +87,5 @@ export default function ContactForm() {
       )}
       <ErrorMessage>{error}</ErrorMessage>
     </form>
-  )
+  );
 }

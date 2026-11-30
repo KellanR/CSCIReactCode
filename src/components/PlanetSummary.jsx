@@ -1,14 +1,15 @@
-import { Link, useOutletContext, useParams } from 'react-router-dom'
-import { assetUrl } from '../assetUrl.js'
-import PlanetNotFound from './PlanetNotFound.jsx'
+"use strict";
+import { Link, useOutletContext, useParams } from "react-router-dom";
+import { assetUrl } from "../assetUrl.js";
+import PlanetNotFound from "./PlanetNotFound.jsx";
 
 export default function PlanetSummary() {
-  const { planets } = useOutletContext()
-  const { planetId } = useParams()
-  const planet = planets.find((item) => item.id === planetId)
+  const { planets } = useOutletContext();
+  const { planetId } = useParams();
+  const planet = planets.find((item) => item.id === planetId);
 
   if (!planet) {
-    return <PlanetNotFound />
+    return <PlanetNotFound />;
   }
 
   return (
@@ -31,5 +32,5 @@ export default function PlanetSummary() {
         {`Learn more about ${planet.name}`}
       </Link>
     </main>
-  )
+  );
 }

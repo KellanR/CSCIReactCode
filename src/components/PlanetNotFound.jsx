@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom'
+"use strict";
+import { Link } from "react-router-dom";
 
 export default function PlanetNotFound() {
   return (
@@ -8,5 +9,5 @@ export default function PlanetNotFound() {
         Back to planet selection
       </Link>
     </main>
-  )
+  );
 }

@@ -1,5 +1,6 @@
-import { Link } from 'react-router-dom'
-import { assetUrl } from '../assetUrl.js'
+"use strict";
+import { Link } from "react-router-dom";
+import { assetUrl } from "../assetUrl.js";
 
 export default function PlanetCard({ planet }) {
   return (
@@ -16,5 +17,5 @@ export default function PlanetCard({ planet }) {
         {planet.name}
       </Link>
     </div>
-  )
+  );
 }

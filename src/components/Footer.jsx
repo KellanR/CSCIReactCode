@@ -1,11 +1,12 @@
-import useAuth from '../hooks/useAuth.js'
-import { NAV_LINKS } from '../navLinks.js'
-import FooterLinks from './FooterLinks.jsx'
-import FooterRepo from './FooterRepo.jsx'
+"use strict";
+import useAuth from "../hooks/useAuth.js";
+import { NAV_LINKS } from "../navLinks.js";
+import FooterLinks from "./FooterLinks.jsx";
+import FooterRepo from "./FooterRepo.jsx";
 
 export default function Footer() {
-  const { user } = useAuth()
-  const visibleLinks = user ? NAV_LINKS : NAV_LINKS.slice(0, 1)
+  const { user } = useAuth();
+  const visibleLinks = user ? NAV_LINKS : NAV_LINKS.slice(0, 1);
 
   return (
     <footer className="footer container-fluid bg-dark text-light d-flex flex-column rounded-top-4 pt-3">
@@ -20,5 +21,5 @@ export default function Footer() {
       </div>
       <p className="text-center mb-0 py-2">2026 Kellan Rutherford Jr.</p>
     </footer>
-  )
+  );
 }

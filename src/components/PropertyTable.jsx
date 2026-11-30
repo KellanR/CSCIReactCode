@@ -1,4 +1,4 @@
-import PropertyRow from './PropertyRow.jsx'
+"use strict";
 
 export default function PropertyTable({ rows }) {
   return (
@@ -11,9 +11,12 @@ export default function PropertyTable({ rows }) {
       </thead>
       <tbody>
         {rows.map(([label, value]) => (
-          <PropertyRow key={label} label={label} value={value} />
+          <tr key={label}>
+            <td>{label}</td>
+            <td>{value}</td>
+          </tr>
         ))}
       </tbody>
     </table>
-  )
+  );
 }

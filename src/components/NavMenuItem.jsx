@@ -1,4 +1,5 @@
-import { NavLink } from 'react-router-dom'
+"use strict";
+import { NavLink } from "react-router-dom";
 
 export default function NavMenuItem({ link, onNavigate }) {
   return (
@@ -7,5 +8,5 @@ export default function NavMenuItem({ link, onNavigate }) {
         {link.text}
       </NavLink>
     </li>
-  )
+  );
 }

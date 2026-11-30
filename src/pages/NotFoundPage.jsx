@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom'
+"use strict";
+import { Link } from "react-router-dom";
 
 export default function NotFoundPage() {
   return (
@@ -9,5 +10,5 @@ export default function NotFoundPage() {
         Back to Home
       </Link>
     </main>
-  )
+  );
 }

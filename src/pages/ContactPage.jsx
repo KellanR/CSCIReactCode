@@ -1,4 +1,5 @@
-import ContactForm from '../components/ContactForm.jsx'
+"use strict";
+import ContactForm from "../components/ContactForm.jsx";
 
 export default function ContactPage() {
   return (
@@ -9,5 +10,5 @@ export default function ContactPage() {
         <ContactForm />
       </div>
     </main>
-  )
+  );
 }

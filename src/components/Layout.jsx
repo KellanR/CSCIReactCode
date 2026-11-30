@@ -1,10 +1,11 @@
-import { Outlet, useLocation } from 'react-router-dom'
-import NavBar from './NavBar.jsx'
-import Footer from './Footer.jsx'
+"use strict";
+import { Outlet, useLocation } from "react-router-dom";
+import NavBar from "./NavBar.jsx";
+import Footer from "./Footer.jsx";
 
 export default function Layout() {
-  const { pathname } = useLocation()
-  const themeClass = pathname === '/contact' ? 'contact-theme' : ''
+  const { pathname } = useLocation();
+  const themeClass = pathname === "/contact" ? "contact-theme" : "";
 
   return (
     <div className={`min-vh-100 d-flex flex-column ${themeClass}`}>
@@ -12,5 +13,5 @@ export default function Layout() {
       <Outlet />
       <Footer />
     </div>
-  )
+  );
 }

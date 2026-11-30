@@ -1,25 +1,25 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import useAuth from '../hooks/useAuth.js'
-import { NAV_LINKS } from '../navLinks.js'
-import NavMenu from './NavMenu.jsx'
-import NavNotice from './NavNotice.jsx'
+"use strict";
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import useAuth from "../hooks/useAuth.js";
+import { NAV_LINKS } from "../navLinks.js";
+import NavMenu from "./NavMenu.jsx";
 
 export default function NavBar() {
-  const { user, logOut } = useAuth()
-  const [open, setOpen] = useState(false)
-  const [notice, setNotice] = useState('')
+  const { user, logOut } = useAuth();
+  const [open, setOpen] = useState(false);
+  const [notice, setNotice] = useState("");
 
-  const visibleLinks = user ? NAV_LINKS : NAV_LINKS.slice(0, 1)
+  const visibleLinks = user ? NAV_LINKS : NAV_LINKS.slice(0, 1);
 
   function handleChangePassword() {
-    setNotice('To manage this account, please manage it in your Google account settings.')
+    setNotice("To manage this account, please manage it in your Google account settings.");
   }
 
   async function handleSignOut() {
-    setOpen(false)
-    setNotice('')
-    await logOut()
+    setOpen(false);
+    setNotice("");
+    await logOut();
   }
 
   return (
@@ -51,7 +51,12 @@ export default function NavBar() {
           />
         </div>
       </nav>
-      <NavNotice message={notice} onDismiss={() => setNotice('')} />
+      {notice && (
+        <div className="alert alert-warning rounded-0 mb-0 d-flex justify-content-between align-items-center" role="status">
+          <span>{notice}</span>
+          <button type="button" className="btn-close" aria-label="Dismiss message" onClick={() => setNotice("")}></button>
+        </div>
+      )}
     </header>
-  )
+  );
 }

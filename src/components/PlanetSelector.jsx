@@ -1,8 +1,9 @@
-import { useOutletContext } from 'react-router-dom'
-import PlanetCard from './PlanetCard.jsx'
+"use strict";
+import { useOutletContext } from "react-router-dom";
+import PlanetCard from "./PlanetCard.jsx";
 
 export default function PlanetSelector() {
-  const { planets } = useOutletContext()
+  const { planets } = useOutletContext();
 
   return (
     <main className="container-fluid flex-grow-1 flex-wrap align-items-center justify-content-center py-3">
@@ -15,5 +16,5 @@ export default function PlanetSelector() {
         ))}
       </div>
     </main>
-  )
+  );
 }

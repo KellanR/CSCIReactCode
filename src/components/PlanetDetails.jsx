@@ -1,24 +1,25 @@
-import { Link, useOutletContext, useParams } from 'react-router-dom'
-import { assetUrl } from '../assetUrl.js'
-import PlanetNotFound from './PlanetNotFound.jsx'
-import PropertyTable from './PropertyTable.jsx'
+"use strict";
+import { Link, useOutletContext, useParams } from "react-router-dom";
+import { assetUrl } from "../assetUrl.js";
+import PlanetNotFound from "./PlanetNotFound.jsx";
+import PropertyTable from "./PropertyTable.jsx";
 
 export default function PlanetDetails() {
-  const { planets } = useOutletContext()
-  const { planetId } = useParams()
-  const planet = planets.find((item) => item.id === planetId)
+  const { planets } = useOutletContext();
+  const { planetId } = useParams();
+  const planet = planets.find((item) => item.id === planetId);
 
   if (!planet) {
-    return <PlanetNotFound />
+    return <PlanetNotFound />;
   }
 
   const rows = [
-    ['Mass', planet.massKg],
-    ['Diameter', planet.diameterKm],
-    ['Orbital Period', planet.orbitalPeriod],
-    ['Distance from the Sun', planet.distanceFromSun],
-    ['Moons', planet.moons],
-  ]
+    ["Mass", planet.massKg],
+    ["Diameter", planet.diameterKm],
+    ["Orbital Period", planet.orbitalPeriod],
+    ["Distance from the Sun", planet.distanceFromSun],
+    ["Moons", planet.moons],
+  ];
 
   return (
     <main className="container-fluid flex-grow-1 d-flex flex-column py-2 justify-content-evenly">
@@ -41,11 +42,11 @@ export default function PlanetDetails() {
       </figure>
       <PropertyTable rows={rows} />
       <p>
-        Source:{' '}
+        Source:{" "}
         <cite>
           <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html">NASA Planetary Fact Sheet</a>
         </cite>
       </p>
     </main>
-  )
+  );
 }
